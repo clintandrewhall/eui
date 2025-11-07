@@ -50,6 +50,7 @@ export const EuiToolTipPopover: FunctionComponent<Props> = ({
     styles.euiToolTip,
     calculatedPosition && styles[calculatedPosition],
     transition && styles.transitions[transition],
+    // For 'fade' transition, apply fade-specific animation that overrides the position-based animation
     transition === 'fade' &&
       calculatedPosition &&
       styles.fadePositions[calculatedPosition],

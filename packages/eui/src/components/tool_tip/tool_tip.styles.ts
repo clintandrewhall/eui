@@ -115,7 +115,9 @@ export const euiToolTipStyles = (euiThemeContext: UseEuiTheme) => {
     `,
     // Transitions
     transitions: {
+      // Default uses position-based animations defined in the position styles (top, bottom, left, right)
       default: css``,
+      // Fade relies on fadePositions to override position animations with fade-only animation
       fade: css``,
       none: css`
         ${euiCanAnimate} {
