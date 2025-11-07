@@ -50,7 +50,9 @@ export const EuiToolTipPopover: FunctionComponent<Props> = ({
     styles.euiToolTip,
     calculatedPosition && styles[calculatedPosition],
     transition && styles.transitions[transition],
-    transition === 'fade' && calculatedPosition && styles.fadePositions[calculatedPosition],
+    transition === 'fade' &&
+      calculatedPosition &&
+      styles.fadePositions[calculatedPosition],
   ];
 
   const updateDimensions = useCallback(() => {
