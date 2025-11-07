@@ -36,12 +36,15 @@ import { toolTipManager } from './tool_tip_manager';
 export const POSITIONS = ['top', 'right', 'bottom', 'left'] as const;
 const DISPLAYS = ['inlineBlock', 'block'] as const;
 
-export type ToolTipDelay = 'regular' | 'long';
+export type ToolTipDelay = 'regular' | 'long' | 'short' | 'none';
+export type ToolTipTransition = 'default' | 'fade' | 'none';
 export const DEFAULT_TOOLTIP_OFFSET = 16;
 
 const delayToMsMap: { [key in ToolTipDelay]: number } = {
   regular: 250,
   long: 250 * 5,
+  short: 100,
+  none: 0,
 };
 
 interface ToolTipStyles {
@@ -94,6 +97,13 @@ export interface EuiToolTipProps extends CommonProps {
    * Delay before showing tooltip. Good for repeatable items.
    */
   delay: ToolTipDelay;
+  /**
+   * Animation style for the tooltip appearance.
+   * - `default`: Standard slide and fade animation
+   * - `fade`: Fade in without movement
+   * - `none`: Appear instantly without animation
+   */
+  transition?: ToolTipTransition;
   /**
    * An optional title for your tooltip.
    */
@@ -177,6 +187,7 @@ export class EuiToolTip extends Component<EuiToolTipProps, State> {
     delay: 'regular',
     display: 'inlineBlock',
     disableScreenReaderOutput: false,
+    transition: 'default',
   };
 
   clearAnimationTimeout = () => {
@@ -349,6 +360,7 @@ export class EuiToolTip extends Component<EuiToolTipProps, State> {
       display,
       repositionOnScroll,
       disableScreenReaderOutput = false,
+      transition,
       ...rest
     } = this.props;
 
@@ -387,6 +399,7 @@ export class EuiToolTip extends Component<EuiToolTipProps, State> {
               id={id}
               role="tooltip"
               calculatedPosition={calculatedPosition}
+              transition={transition}
               {...rest}
             >
               <EuiToolTipArrow

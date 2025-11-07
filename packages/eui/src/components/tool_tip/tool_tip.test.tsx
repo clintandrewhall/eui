@@ -241,4 +241,80 @@ describe('EuiToolTip', () => {
       await waitForEuiToolTipHidden();
     });
   });
+
+  describe('delay prop', () => {
+    it('renders with short delay', () => {
+      const { container } = render(
+        <EuiToolTip content="content" delay="short">
+          <button>Trigger</button>
+        </EuiToolTip>
+      );
+      expect(container).toMatchSnapshot();
+    });
+
+    it('renders with none delay', () => {
+      const { container } = render(
+        <EuiToolTip content="content" delay="none">
+          <button>Trigger</button>
+        </EuiToolTip>
+      );
+      expect(container).toMatchSnapshot();
+    });
+
+    it('renders with regular delay', () => {
+      const { container } = render(
+        <EuiToolTip content="content" delay="regular">
+          <button>Trigger</button>
+        </EuiToolTip>
+      );
+      expect(container).toMatchSnapshot();
+    });
+
+    it('renders with long delay', () => {
+      const { container } = render(
+        <EuiToolTip content="content" delay="long">
+          <button>Trigger</button>
+        </EuiToolTip>
+      );
+      expect(container).toMatchSnapshot();
+    });
+  });
+
+  describe('transition prop', () => {
+    it('renders with default transition', async () => {
+      const { baseElement, getByRole } = render(
+        <EuiToolTip content="content" transition="default">
+          <button>Trigger</button>
+        </EuiToolTip>
+      );
+      const trigger = getByRole('button');
+      await userEvent.hover(trigger);
+      await waitForEuiToolTipVisible();
+      expect(baseElement).toMatchSnapshot();
+    });
+
+    it('renders with fade transition', async () => {
+      const { baseElement, getByRole } = render(
+        <EuiToolTip content="content" transition="fade">
+          <button>Trigger</button>
+        </EuiToolTip>
+      );
+      const trigger = getByRole('button');
+      await userEvent.hover(trigger);
+      await waitForEuiToolTipVisible();
+      expect(baseElement).toMatchSnapshot();
+    });
+
+    it('renders with none transition', async () => {
+      const { baseElement, getByRole } = render(
+        <EuiToolTip content="content" transition="none">
+          <button>Trigger</button>
+        </EuiToolTip>
+      );
+      const trigger = getByRole('button');
+      await userEvent.hover(trigger);
+      await waitForEuiToolTipVisible();
+      expect(baseElement).toMatchSnapshot();
+    });
+  });
 });

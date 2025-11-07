@@ -44,6 +44,16 @@ const euiToolTipAnimationHorizontal = (size: string) => keyframes`
     }
 `;
 
+const euiToolTipFadeAnimation = keyframes`
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+`;
+
 export const euiToolTipStyles = (euiThemeContext: UseEuiTheme) => {
   const { euiTheme, highContrastMode } = euiThemeContext;
 
@@ -78,7 +88,7 @@ export const euiToolTipStyles = (euiThemeContext: UseEuiTheme) => {
     s: css`
       ${euiFontSize(euiThemeContext, 'xs')}
     `,
-    // Positions
+    // Positions - default transition with movement
     top: css`
       ${euiCanAnimate} {
         animation: ${euiToolTipAnimationVertical(`-${euiTheme.size.base}`)}
@@ -103,6 +113,39 @@ export const euiToolTipStyles = (euiThemeContext: UseEuiTheme) => {
           ${animationTiming};
       }
     `,
+    // Transitions
+    transitions: {
+      default: css``,
+      fade: css``,
+      none: css`
+        ${euiCanAnimate} {
+          animation: none;
+        }
+      `,
+    },
+    // Fade positions - fade animation without movement
+    fadePositions: {
+      top: css`
+        ${euiCanAnimate} {
+          animation: ${euiToolTipFadeAnimation} ${animationTiming};
+        }
+      `,
+      bottom: css`
+        ${euiCanAnimate} {
+          animation: ${euiToolTipFadeAnimation} ${animationTiming};
+        }
+      `,
+      left: css`
+        ${euiCanAnimate} {
+          animation: ${euiToolTipFadeAnimation} ${animationTiming};
+        }
+      `,
+      right: css`
+        ${euiCanAnimate} {
+          animation: ${euiToolTipFadeAnimation} ${animationTiming};
+        }
+      `,
+    },
     // Arrow
     euiToolTip__arrow: css`
       ${arrowStyles._arrowStyles}

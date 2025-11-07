@@ -46,6 +46,7 @@ const meta: Meta<EuiToolTipProps> = {
     position: 'top',
     delay: 'regular',
     display: 'inlineBlock',
+    transition: 'default',
     // set up for easier testing/QA
     anchorClassName: '',
     repositionOnScroll: false,
@@ -94,4 +95,62 @@ export const HighContrastMode: Story = {
     ...Playground.args,
     position: 'left',
   },
+};
+
+/**
+ * Delay examples
+ */
+
+export const ShortDelay: Story = {
+  args: {
+    ...Playground.args,
+    delay: 'short',
+  },
+  play: lokiPlayDecorator(async () => {
+    await sleep(300);
+  }),
+};
+
+export const NoDelay: Story = {
+  args: {
+    ...Playground.args,
+    delay: 'none',
+  },
+  play: lokiPlayDecorator(async () => {
+    await sleep(300);
+  }),
+};
+
+export const LongDelay: Story = {
+  args: {
+    ...Playground.args,
+    delay: 'long',
+  },
+  play: lokiPlayDecorator(async () => {
+    await sleep(300);
+  }),
+};
+
+/**
+ * Transition examples
+ */
+
+export const FadeTransition: Story = {
+  args: {
+    ...Playground.args,
+    transition: 'fade',
+  },
+  play: lokiPlayDecorator(async () => {
+    await sleep(300);
+  }),
+};
+
+export const NoTransition: Story = {
+  args: {
+    ...Playground.args,
+    transition: 'none',
+  },
+  play: lokiPlayDecorator(async () => {
+    await sleep(300);
+  }),
 };

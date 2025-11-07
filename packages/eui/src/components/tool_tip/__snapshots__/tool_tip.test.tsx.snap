@@ -17,6 +17,54 @@ exports[`EuiToolTip anchor props are rendered 1`] = `
 </body>
 `;
 
+exports[`EuiToolTip delay prop renders with long delay 1`] = `
+<div>
+  <span
+    class="euiToolTipAnchor emotion-euiToolTipAnchor-inlineBlock"
+  >
+    <button>
+      Trigger
+    </button>
+  </span>
+</div>
+`;
+
+exports[`EuiToolTip delay prop renders with none delay 1`] = `
+<div>
+  <span
+    class="euiToolTipAnchor emotion-euiToolTipAnchor-inlineBlock"
+  >
+    <button>
+      Trigger
+    </button>
+  </span>
+</div>
+`;
+
+exports[`EuiToolTip delay prop renders with regular delay 1`] = `
+<div>
+  <span
+    class="euiToolTipAnchor emotion-euiToolTipAnchor-inlineBlock"
+  >
+    <button>
+      Trigger
+    </button>
+  </span>
+</div>
+`;
+
+exports[`EuiToolTip delay prop renders with short delay 1`] = `
+<div>
+  <span
+    class="euiToolTipAnchor emotion-euiToolTipAnchor-inlineBlock"
+  >
+    <button>
+      Trigger
+    </button>
+  </span>
+</div>
+`;
+
 exports[`EuiToolTip display prop renders block 1`] = `
 <div>
   <span
@@ -66,7 +114,7 @@ exports[`EuiToolTip shows tooltip on mouseover and focus 1`] = `
   >
     <div
       aria-label="aria-label"
-      class="euiToolTipPopover euiToolTip testClass1 testClass2 emotion-euiToolTip-top-euiTestCss"
+      class="euiToolTipPopover euiToolTip testClass1 testClass2 emotion-euiToolTip-top-default-euiTestCss"
       data-position="top"
       data-test-subj="test subject string"
       id="id"
@@ -79,6 +127,120 @@ exports[`EuiToolTip shows tooltip on mouseover and focus 1`] = `
       >
         title
       </div>
+      <div
+        class="euiToolTip__arrow emotion-euiToolTip__arrow-top"
+        style="left: 3px; top: 100%;"
+      />
+      <div>
+        content
+      </div>
+    </div>
+  </div>
+</body>
+`;
+
+exports[`EuiToolTip transition prop renders with default transition 1`] = `
+<body
+  class="euiBody-hasPortalContent"
+>
+  <div>
+    <span
+      class="euiToolTipAnchor emotion-euiToolTipAnchor-inlineBlock"
+    >
+      <button
+        aria-describedby="generated-id"
+      >
+        Trigger
+      </button>
+    </span>
+  </div>
+  <div
+    data-euiportal="true"
+  >
+    <div
+      class="euiToolTipPopover euiToolTip emotion-euiToolTip-top-default"
+      data-position="top"
+      id="generated-id"
+      position="top"
+      role="tooltip"
+      style="top: -16px; left: -10px;"
+    >
+      <div
+        class="euiToolTip__arrow emotion-euiToolTip__arrow-top"
+        style="left: 3px; top: 100%;"
+      />
+      <div>
+        content
+      </div>
+    </div>
+  </div>
+</body>
+`;
+
+exports[`EuiToolTip transition prop renders with fade transition 1`] = `
+<body
+  class="euiBody-hasPortalContent"
+>
+  <div>
+    <span
+      class="euiToolTipAnchor emotion-euiToolTipAnchor-inlineBlock"
+    >
+      <button
+        aria-describedby="generated-id"
+      >
+        Trigger
+      </button>
+    </span>
+  </div>
+  <div
+    data-euiportal="true"
+  >
+    <div
+      class="euiToolTipPopover euiToolTip emotion-euiToolTip-top-fade-top"
+      data-position="top"
+      id="generated-id"
+      position="top"
+      role="tooltip"
+      style="top: -16px; left: -10px;"
+    >
+      <div
+        class="euiToolTip__arrow emotion-euiToolTip__arrow-top"
+        style="left: 3px; top: 100%;"
+      />
+      <div>
+        content
+      </div>
+    </div>
+  </div>
+</body>
+`;
+
+exports[`EuiToolTip transition prop renders with none transition 1`] = `
+<body
+  class="euiBody-hasPortalContent"
+>
+  <div>
+    <span
+      class="euiToolTipAnchor emotion-euiToolTipAnchor-inlineBlock"
+    >
+      <button
+        aria-describedby="generated-id"
+      >
+        Trigger
+      </button>
+    </span>
+  </div>
+  <div
+    data-euiportal="true"
+  >
+    <div
+      class="euiToolTipPopover euiToolTip emotion-euiToolTip-top-none"
+      data-position="top"
+      id="generated-id"
+      position="top"
+      role="tooltip"
+      style="top: -16px; left: -10px;"
+    >
       <div
         class="euiToolTip__arrow emotion-euiToolTip__arrow-top"
         style="left: 3px; top: 100%;"
@@ -112,7 +274,7 @@ exports[`EuiToolTip uses custom offset prop value 1`] = `
   >
     <div
       aria-label="aria-label"
-      class="euiToolTipPopover euiToolTip testClass1 testClass2 emotion-euiToolTip-top-euiTestCss"
+      class="euiToolTipPopover euiToolTip testClass1 testClass2 emotion-euiToolTip-top-default-euiTestCss"
       data-position="top"
       data-test-subj="test subject string"
       id="generated-id"
